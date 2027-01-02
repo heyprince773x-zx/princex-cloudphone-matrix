@@ -11,7 +11,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="preloading">
+  <div class="royal-preloader" id="royal-preloader" role="status" aria-label="SP PUBLIC • Gurauliya Bazar">
+    <div class="preloader-content">
+      <div class="preloader-crest-wrap">
+        <span class="preloader-shimmer" aria-hidden="true"></span>
+        <svg class="preloader-crest" viewBox="0 0 100 100" role="img" aria-label="SP PUBLIC golden shield crest">
+          <path class="preloader-laurel" d="M22 76C7 57 11 31 29 18m49 58c15-19 11-45-7-58M20 66l14-3-4 14m-9-27 14-3-4 14m-3-24 13 3-7 11m48 29-14-3 4 14m9-27-14-3 4 14m3-24-13 3 7 11"/>
+          <path class="preloader-shield" d="m50 17 25 9v22c0 18-10 29-25 38-15-9-25-20-25-38V26z"/>
+          <path class="preloader-book" d="M34 54c6-3 11-2 16 1 5-3 10-4 16-1v10c-6-3-11-2-16 1-5-3-10-4-16-1zM50 55v10"/>
+          <text x="50" y="48" text-anchor="middle" class="preloader-monogram">SP</text>
+        </svg>
+      </div>
+      <strong>SP PUBLIC</strong>
+      <span class="preloader-location">• Gurauliya Bazar</span>
+    </div>
+  </div>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></symbol>
@@ -28,6 +43,7 @@
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 10 6-10 6z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -40,9 +56,9 @@
           <text x="46" y="47" text-anchor="middle" class="crest-monogram">SP</text>
           <path class="crest-star" d="m46 4 2.2 5 5.5.5-4.1 3.7 1.2 5.4-4.8-2.8-4.8 2.8 1.2-5.4-4.1-3.7 5.5-.5z"/>
         </svg>
-        <span class="brand-copy"><strong>SP PUBLIC</strong><span><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> Gurauliya Bazar</span></span>
+        <span class="brand-copy"><strong class="headline-wordmark">SP PUBLIC</strong><span><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> Gurauliya Bazar</span></span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span class="menu-symbol" aria-hidden="true">☰</span></button>
       <div class="nav-content" id="primary-nav">
         <a class="nav-link active" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
         <div class="nav-item"><a class="nav-link" href="#vision" aria-haspopup="true" aria-expanded="false">About Us <span class="chevron">⌄</span></a><div class="dropdown"><a href="#vision">Our vision</a><a href="#trust">Our community</a></div></div>
@@ -50,19 +66,32 @@
         <a class="nav-link" href="#admissions">Admissions</a>
         <a class="nav-link" href="#facilities">Facilities</a>
         <a class="nav-link" href="#campus">Gallery</a>
+        <a class="nav-link" href="#smart-suite">Smart Portal</a>
         <a class="nav-link" href="#contact">Contact Us</a>
       </div>
       <button class="button button-primary nav-apply" type="button" data-open-admission>Apply Now <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </nav>
   </header>
 
+  <div class="notice-ticker" role="region" aria-label="Live School Notice Ticker">
+    <span class="ticker-live"><i aria-hidden="true"></i> LIVE</span>
+    <span class="visually-hidden">★ Admissions Open 2027-28 • 10:00 AM Auto Parent Alert Active • Online Report Card &amp; Fee Portal Live ★</span>
+    <div class="ticker-window" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-group"><span>★ Admissions Open 2027–28</span><b>•</b><span>10:00 AM Auto Parent Alert Active</span><b>•</b><span>Online Report Card &amp; Fee Portal Live ★</span><b>•</b></span>
+        <span class="ticker-group"><span>★ Admissions Open 2027–28</span><b>•</b><span>10:00 AM Auto Parent Alert Active</span><b>•</b><span>Online Report Card &amp; Fee Portal Live ★</span><b>•</b></span>
+      </div>
+    </div>
+  </div>
+
   <main>
     <section class="hero page-width" id="home">
       <div class="hero-copy reveal">
         <span class="admission-badge"><span class="badge-rays" aria-hidden="true">✦</span><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg> <span data-admission-notice>Admissions Open 2027–28</span> <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        <h1>Modern Education<br>for <span>Tomorrow’s</span><br>Innovators</h1>
+        <h1 class="headline-innovators">Modern Education<br>for <span>Tomorrow’s</span><br>Innovators</h1>
         <p class="motto"><i></i> Learn <b>•</b> Grow <b>•</b> Excel <i></i></p>
         <p class="hero-description">At SP PUBLIC, we nurture young minds with cutting-edge learning, values and vision.</p>
+        <div class="hero-trust-badges"><span><svg class="icon"><use href="#i-laurel"/></svg>100% Board Results</span><span><svg class="icon"><use href="#i-monitor"/></svg>Smart Automation</span><span><svg class="icon"><use href="#i-pin"/></svg>GPS Bus Safety</span></div>
         <div class="hero-actions">
           <a class="button button-primary" href="#vision">Explore Our School <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <button class="tour-button" type="button" data-modal="tour"><span class="play-circle"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span><span>Watch Campus Tour</span></button>
@@ -71,11 +100,12 @@
       </div>
       <div class="hero-visual reveal">
         <div class="hero-photo photo-frame">
-          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1500&amp;q=88" alt="Students learning together in a bright, welcoming classroom" fetchpriority="high">
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&amp;fit=crop&amp;w=1500&amp;q=88" alt="SP PUBLIC campus building and landscaped grounds" fetchpriority="high">
           <div class="photo-shade"></div>
           <div class="photo-label"><span class="label-crest">SP</span><span><b>SP PUBLIC</b><small>Dream <i>•</i> Learn <i>•</i> Achieve</small></span></div>
           <div class="photo-caption"><span class="caption-dot"></span> A place to find your spark</div>
           <div class="hero-float-card"><span class="float-icon"><svg class="icon"><use href="#i-star"/></svg></span><span><b>Learn with purpose</b><small>Grow with confidence</small></span></div>
+          <div class="hero-status-pills"><span><i></i>09:58 AM · Attendance Synced</span><span>Application #SP2027-108 Confirmed</span><small>Sample live status · demo</small></div>
         </div>
       </div>
       <div class="hero-spark spark-one" aria-hidden="true">✳</div>
@@ -85,16 +115,71 @@
     <section class="feature-grid page-width" id="facilities" aria-label="School highlights">
       <article class="feature-card reveal" data-detail="lab">
         <div class="feature-art"><img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="" loading="lazy"></div>
+        <div class="facility-motion motion-ai" aria-hidden="true"><span class="motion-core"></span><span class="motion-circuit circuit-one"></span><span class="motion-circuit circuit-two"></span><svg viewBox="0 0 100 100"><path d="M50 10v12M25 25l9 9m41-9-9 9M12 50h12m52 0h12M25 75l9-9m41 9-9-9m-19 9v12" fill="none" stroke="currentColor" stroke-width="2"/><rect x="29" y="32" width="42" height="35" rx="12" fill="#123d78" stroke="#7eeaff" stroke-width="2"/><circle cx="41" cy="48" r="4" fill="#9df4ff"/><circle cx="59" cy="48" r="4" fill="#9df4ff"/><path d="M41 58h18M50 32V22" fill="none" stroke="#f4d979" stroke-width="2"/></svg><i class="laser-line"></i></div>
         <div class="feature-content"><span class="feature-icon"><svg class="icon"><use href="#i-monitor"/></svg></span><div><h2>AI &amp; Computer Lab</h2><p>Build Skills for a Smart Future</p><button class="text-link" type="button" data-detail="lab">Know More <svg class="icon arrow"><use href="#i-arrow"/></svg></button></div></div>
       </article>
       <article class="feature-card reveal" data-detail="transport">
         <div class="feature-art"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="" loading="lazy"></div>
+        <div class="facility-motion motion-bus" aria-hidden="true"><span class="gps-radar"></span><span class="gps-radar radar-two"></span><div class="motion-road"><i></i><i></i><i></i></div><svg viewBox="0 0 120 75"><path d="M13 21q0-8 9-8h66q8 0 12 8l8 17v21H13z" fill="#f3c542" stroke="#fff0a8" stroke-width="2"/><path d="M20 20h20v17H19zm26 0h20v17H46zm26 0h18l7 17H72z" fill="#aedcf3" stroke="#fff" stroke-width="2"/><path d="M13 42h95M23 51h16" stroke="#fff4cc" stroke-width="3"/><circle cx="33" cy="58" r="8" fill="#243347"/><circle cx="33" cy="58" r="3" fill="#dce8f4"/><circle cx="88" cy="58" r="8" fill="#243347"/><circle cx="88" cy="58" r="3" fill="#dce8f4"/></svg></div>
         <div class="feature-content"><span class="feature-icon"><svg class="icon"><use href="#i-bus"/></svg></span><div><h2>Gurauliya &amp; Kushinagar GPS Bus Network</h2><p>Safe &amp; Reliable Transport</p><button class="text-link" type="button" data-detail="transport">Know More <svg class="icon arrow"><use href="#i-arrow"/></svg></button></div></div>
       </article>
       <article class="feature-card reveal" data-detail="sports">
         <div class="feature-art"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="" loading="lazy"></div>
+        <div class="facility-motion motion-trophy" aria-hidden="true"><span class="trophy-rays"></span><span class="energy-particle particle-one"></span><span class="energy-particle particle-two"></span><span class="energy-particle particle-three"></span><svg viewBox="0 0 100 100"><path d="M31 19h38v20a19 19 0 0 1-38 0V19Zm0 7H17v8a20 20 0 0 0 19 20m33-28h14v8a20 20 0 0 1-19 20M50 58v16M37 83h26m-23-9h20v9H40z" fill="#d4a828" stroke="#fff0a8" stroke-width="3" stroke-linejoin="round"/></svg></div>
         <div class="feature-content"><span class="feature-icon"><svg class="icon"><use href="#i-trophy"/></svg></span><div><h2>Holistic Sports Complex</h2><p>Play <b>•</b> Perform <b>•</b> Excel</p><button class="text-link" type="button" data-detail="sports">Know More <svg class="icon arrow"><use href="#i-arrow"/></svg></button></div></div>
       </article>
+    </section>
+
+    <section class="smart-suite page-width" id="smart-suite" aria-labelledby="suite-title">
+      <div class="suite-titlebar"><h2 id="suite-title"><span>✦</span> 5-in-1 Smart School Automation Suite</h2><p>Smart School · Smart Parents · Secure Future</p></div>
+      <div class="suite-grid">
+        <article class="suite-module suite-admission">
+          <div class="suite-module-heading"><span>01</span><div><b>Online Admission</b><small>Instant WhatsApp receipt</small></div></div>
+          <form class="suite-form" data-suite-admission>
+            <label>Student name<input name="student" type="text" maxlength="60" placeholder="Student name" required></label>
+            <label>Class<select name="class" required><option value="" selected disabled>Select class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
+            <label>Parent mobile<input name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit number" required></label>
+            <button class="suite-button" type="submit">Apply Now <svg class="icon"><use href="#i-arrow"/></svg></button>
+          </form>
+          <div class="suite-result admission-confirmation" data-suite-admission-result hidden aria-live="polite"></div>
+        </article>
+
+        <article class="suite-module suite-fee">
+          <div class="suite-module-heading"><span>02</span><div><b>Smart Fee Reminder</b><small>UPI preview &amp; receipt</small></div></div>
+          <div class="upi-preview"><span class="upi-qr" data-upi-qr aria-label="Sample UPI QR preview"></span><span><b>SP PUBLIC FEES</b><small>DEMO QR · NO PAYMENT LINKED</small><strong>Monthly sample ₹2,300</strong></span></div>
+          <button class="suite-button" type="button" data-pay-fee>Pay Fee <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="suite-result fee-result" data-suite-fee-preview hidden aria-live="polite"></div>
+        </article>
+
+        <article class="suite-module suite-attendance">
+          <div class="suite-module-heading"><span>03</span><div><b>10:00 AM Auto-Alert</b><small>Sample class attendance</small></div></div>
+          <div class="suite-student-list" data-suite-attendance>
+            <div class="suite-student-row" data-suite-student="201"><span>Aarav Sharma <small>Roll 201</small></span><button type="button" class="suite-status present" aria-pressed="true" data-suite-status="201">Present</button></div>
+            <div class="suite-student-row" data-suite-student="202"><span>Sana Verma <small>Roll 202</small></span><button type="button" class="suite-status present" aria-pressed="true" data-suite-status="202">Present</button></div>
+            <div class="suite-student-row" data-suite-student="203"><span>Rohan Singh <small>Roll 203</small></span><button type="button" class="suite-status present" aria-pressed="true" data-suite-status="203">Present</button></div>
+            <div class="suite-student-row" data-suite-student="204"><span>Meera Gupta <small>Roll 204</small></span><button type="button" class="suite-status present" aria-pressed="true" data-suite-status="204">Present</button></div>
+          </div>
+          <button class="suite-button" type="button" data-suite-auto-check>10:00 AM Auto-Check</button>
+          <div class="suite-result suite-alert-result" data-suite-alert-result hidden aria-live="polite"></div>
+        </article>
+
+        <article class="suite-module suite-report">
+          <div class="suite-module-heading"><span>04</span><div><b>Instant Report Card</b><small>Print / save as PDF</small></div></div>
+          <form class="suite-form report-form" data-report-form>
+            <label>Student roll number<input name="roll" inputmode="numeric" pattern="10[1-4]" maxlength="3" placeholder="101, 102, 103 or 104" required></label>
+            <button class="suite-button" type="submit">Get Report <svg class="icon"><use href="#i-arrow"/></svg></button>
+          </form>
+          <div class="suite-result report-result" data-report-result hidden aria-live="polite"></div>
+        </article>
+
+        <article class="suite-module suite-holiday">
+          <div class="suite-module-heading"><span>05</span><div><b>Holiday &amp; Notice</b><small>One-click parent broadcast</small></div></div>
+          <div class="holiday-notice-card"><span class="holiday-icon">✦</span><span><b data-holiday-notice>Tomorrow Holiday Notice</b><small data-holiday-status>Sample broadcast preview · not sent</small></span></div>
+          <p class="suite-note">Opens a WhatsApp draft; select the parent group and send it yourself.</p>
+          <button class="suite-button" type="button" data-broadcast-holiday>Prepare WhatsApp Broadcast <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+      <p class="suite-disclaimer">Interactive demos only: no admission is submitted, fees are not charged, attendance is not connected to school records, reports are sample data, and WhatsApp drafts require a person to send.</p>
     </section>
 
     <section class="trust-wrap page-width reveal" id="trust">
@@ -149,6 +234,7 @@
         <div class="portal-tabs" role="tablist" aria-label="Attendance portal">
           <button class="portal-tab selected" type="button" role="tab" id="tab-teacher" aria-selected="true" aria-controls="teacher-panel" data-portal-tab="teacher">Teacher Attendance &amp; 10:00 AM Alert</button>
           <button class="portal-tab" type="button" role="tab" id="tab-parent" aria-selected="false" aria-controls="parent-panel" data-portal-tab="parent">Parent Student Tracker</button>
+          <button class="portal-tab" type="button" role="tab" id="tab-id" aria-selected="false" aria-controls="id-panel" data-portal-tab="id">Digital ID &amp; Fee Receipt</button>
         </div>
         <div class="portal-panel-content" id="teacher-panel" role="tabpanel" aria-labelledby="tab-teacher" data-portal-panel="teacher">
           <div class="portal-intro"><div><span class="eyebrow">Teacher demo</span><h3>Class attendance</h3></div><span class="demo-tag">SAMPLE RECORDS ONLY</span></div>
@@ -167,6 +253,41 @@
           <p class="portal-note">Enter sample roll number 101 or 102 to view example details. No real student information is used.</p>
           <form class="tracker-form" data-tracker-form><label for="tracker-roll">Student roll number</label><div class="tracker-input-row"><input id="tracker-roll" name="roll" inputmode="numeric" pattern="[0-9]{1,6}" placeholder="Try 101 or 102" required><button class="button button-primary" type="submit">Check details</button></div><p class="tracker-error" data-tracker-error role="status" hidden></p></form>
           <div class="tracker-result" data-tracker-result aria-live="polite"></div>
+        </div>
+        <div class="portal-panel-content" id="id-panel" role="tabpanel" aria-labelledby="tab-id" data-portal-panel="id" hidden>
+          <div class="portal-intro"><div><span class="eyebrow">Instant student documents</span><h3>Digital ID &amp; Fee Receipt</h3></div><span class="demo-tag">SAMPLE PREVIEW</span></div>
+          <p class="portal-note">Enter sample details to preview a printable student ID and monthly fee receipt. This demo does not verify enrolment or record a payment.</p>
+          <form class="id-generator-form" data-id-form>
+            <label class="id-field">Student name<input name="studentName" type="text" maxlength="60" placeholder="e.g. Aarav Singh" autocomplete="off" required></label>
+            <label class="id-field">Class<select name="studentClass" required><option value="" selected disabled>Select class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
+            <label class="id-field">Roll number<input name="rollNumber" type="text" inputmode="numeric" pattern="[0-9]{1,8}" maxlength="8" placeholder="e.g. 101" required></label>
+            <button class="button button-primary id-generate-button" type="submit">Generate preview <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+          <div class="id-print-area" data-id-preview hidden>
+            <div class="id-document-grid">
+              <article class="student-id-card" data-id-card aria-label="Student ID card preview">
+                <header class="id-card-header">
+                  <svg class="id-card-crest" viewBox="0 0 100 100" role="img" aria-label="SP PUBLIC shield crest"><path d="M50 9 82 20v29c0 22-13 35-32 46-19-11-32-24-32-46V20z" fill="#0b2850" stroke="#d4af37" stroke-width="4"/><path d="M31 55c7-4 13-3 19 1 6-4 12-5 19-1v12c-7-4-13-3-19 1-6-4-12-5-19-1zM50 56v13" fill="none" stroke="#f4d979" stroke-width="3"/><text x="50" y="48" text-anchor="middle" fill="#fff" font-size="21" font-family="Arial" font-weight="700">SP</text></svg>
+                  <span><b>SP PUBLIC</b><small>GURAULIYA BAZAR</small></span>
+                  <span class="id-card-label">STUDENT ID</span>
+                </header>
+                <div class="id-card-body">
+                  <div class="id-card-fields"><span><small>STUDENT NAME</small><b data-id-name></b></span><span><small>CLASS</small><b data-id-class></b></span><span><small>ROLL NO.</small><b data-id-roll></b></span></div>
+                  <div class="id-qr" data-id-qr></div>
+                </div>
+                <footer class="id-card-footer"><span>LEARN <b>•</b> GROW <b>•</b> EXCEL</span><small>DEMO ID · NOT AN OFFICIAL SCHOOL RECORD</small></footer>
+              </article>
+              <article class="fee-receipt" data-fee-receipt aria-label="Monthly fee receipt preview">
+                <header class="receipt-header"><span class="receipt-crest">SP</span><span><b>SP PUBLIC</b><small>GURAULIYA BAZAR</small></span><strong>FEE RECEIPT</strong></header>
+                <div class="receipt-title"><b>Monthly Fee Receipt</b><small>Sample receipt · not proof of payment</small></div>
+                <div class="receipt-student"><span>Student <b data-receipt-name></b></span><span>Class <b data-receipt-class></b></span><span>Roll No. <b data-receipt-roll></b></span><span>Month <b data-receipt-month></b></span></div>
+                <div class="receipt-line"><span>Monthly tuition (sample)</span><b>₹1,500</b></div><div class="receipt-line"><span>Transport (sample)</span><b>₹500</b></div><div class="receipt-line"><span>Activities (sample)</span><b>₹300</b></div>
+                <div class="receipt-total"><span>Sample total</span><b>₹2,300</b></div>
+                <p class="receipt-disclaimer">DEMO ONLY · No payment has been requested, processed, or recorded.</p>
+              </article>
+            </div>
+            <div class="id-print-actions"><p class="portal-note">The QR-style badge is decorative and not scannable. Use sample information only.</p><button class="button button-primary" type="button" data-print-id>Print ID &amp; Fee Receipt</button></div>
+          </div>
         </div>
       </div>
     </section>
@@ -190,10 +311,11 @@
   <footer class="site-footer" id="contact">
     <div class="footer-main page-width">
       <a class="footer-brand" href="#home"><span class="footer-monogram">SP</span><span><b>SP PUBLIC</b><small>LEARN • GROW • EXCEL</small></span></a>
-      <div class="footer-address"><span class="footer-label">COME SAY HELLO</span><p>SP Public, Gurauliya Bazar,<br>District Kushinagar, Uttar Pradesh</p><a href="https://maps.google.com/?q=SP+Public+Gurauliya+Bazar+Kushinagar" target="_blank" rel="noopener noreferrer">Find us on the map <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
-      <div class="footer-contact"><span class="footer-label">WE’RE HERE TO HELP</span><a href="tel:+919876543210" data-school-phone-link data-school-phone>+91 98765 43210</a><a href="mailto:admission@sppublic.in">admission@sppublic.in</a><button type="button" class="footer-apply" data-open-admission>Start an admission enquiry <svg class="icon arrow"><use href="#i-arrow"/></svg></button><button type="button" class="admin-login" data-open-admin>Admin Login</button></div>
+      <div class="footer-address"><span class="footer-label">COME SAY HELLO</span><p>SP Public School, Gurauliya Bazar,<br>Dist. Kushinagar, Uttar Pradesh</p><a href="https://maps.google.com/?q=SP+Public+Gurauliya+Bazar+Kushinagar" target="_blank" rel="noopener noreferrer">Find us on the map <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
+      <div class="footer-contact"><span class="footer-label">WE’RE HERE TO HELP</span><a href="tel:+919876543210" data-school-phone-link data-school-phone>+91 98765 43210</a><a href="mailto:admission@sppublic.in">admission@sppublic.in</a><button type="button" class="footer-apply" data-open-admission>Start an admission enquiry <svg class="icon arrow"><use href="#i-arrow"/></svg></button><button type="button" class="admin-login" data-open-admin><svg class="icon"><use href="#i-lock"/></svg> Principal Portal</button></div>
     </div>
     <div class="footer-bottom page-width"><span>© <span id="year"></span> SP PUBLIC. All rights reserved.</span><span>Made for curious minds <b>✦</b></span><a href="#home">Back to top ↑</a></div>
+    <div class="developer-credit page-width"><span>Crafted with Precision by <b>Prince</b> <i>•</i> Custom School &amp; Business Web Solutions</span><a class="developer-pill" href="https://wa.me/?text=Hello%20Prince%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20school%20or%20business%20website." target="_blank" rel="noopener noreferrer">👑 Crafted by HEY PRINCE · WhatsApp inquiry</a></div>
   </footer>
 
   <dialog class="site-modal" id="site-modal" aria-labelledby="modal-title">

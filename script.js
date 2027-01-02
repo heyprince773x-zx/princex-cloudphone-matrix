@@ -17,8 +17,15 @@
     buses: "GPS buses",
     sports: "Sports ground"
   };
+  const principalPinDigest = "ef80e37bb1d4df6187d03734d5a87d53bdd1ad88da933a0468ee6914816e21b6";
   let siteSettings;
   const attendance = { "101": true, "102": true, "103": true, "104": true, "105": true };
+  const suiteAttendance = { "201": true, "202": true, "203": true, "204": true };
+  const admissionLeads = [];
+  let applicationSequence = 42;
+  let principalAttempts = 0;
+  let principalLockUntil = 0;
+  let principalLockTimer = null;
   const sampleStudents = {
     "101": { name: "Aarav Singh", percent: "96%", homework: "Complete", fee: "Paid" },
     "102": { name: "Sana Khan", percent: "92%", homework: "2 assignments due", fee: "Pending" }
@@ -80,7 +87,12 @@
   }
 
   function loadSiteSettings() {
-    const defaults = { phone: "919876543210", notice: "Admissions Open 2027–28", gallery: {} };
+    const defaults = {
+      phone: "919876543210",
+      notice: "Admissions Open 2027–28",
+      holidayNotice: "Tomorrow Holiday Notice",
+      gallery: {}
+    };
     try {
       const saved = window.localStorage.getItem(settingsKey);
       if (!saved) return defaults;
@@ -94,6 +106,8 @@
       return {
         phone: typeof parsed.phone === "string" && /^\d{10,15}$/.test(parsed.phone) ? parsed.phone : defaults.phone,
         notice: typeof parsed.notice === "string" && parsed.notice.trim() ? parsed.notice.trim().slice(0, 120) : defaults.notice,
+        holidayNotice: typeof parsed.holidayNotice === "string" && parsed.holidayNotice.trim() ?
+          parsed.holidayNotice.trim().slice(0, 120) : defaults.holidayNotice,
         gallery: gallery
       };
     } catch (error) {
@@ -131,6 +145,9 @@
     document.querySelectorAll("[data-admission-notice]").forEach(function (element) {
       element.textContent = siteSettings.notice;
     });
+    document.querySelectorAll("[data-holiday-notice]").forEach(function (element) {
+      element.textContent = siteSettings.holidayNotice;
+    });
     const admissionMessage = "Hello SP PUBLIC, I would like to know about admissions.";
     document.querySelectorAll("[data-school-whatsapp]").forEach(function (element) {
       element.href = "https://wa.me/" + siteSettings.phone + "?text=" + encodeURIComponent(admissionMessage);
@@ -139,6 +156,68 @@
       const image = siteSettings.gallery[card.dataset.gallerySlot];
       if (image) card.querySelector("img").src = image;
     });
+  }
+
+  function addAdmissionLead(name, studentClass, mobile, source) {
+    admissionLeads.unshift({
+      name: String(name).trim(),
+      studentClass: String(studentClass),
+      mobile: String(mobile),
+      source: source,
+      created: new Date().toLocaleString()
+    });
+    admissionLeads.splice(25);
+    renderAdmissionLeads();
+  }
+
+  function renderAdmissionLeads() {
+    const list = modalContent.querySelector("[data-admission-leads]");
+    if (!list) return;
+    list.replaceChildren();
+    if (!admissionLeads.length) {
+      const empty = document.createElement("p");
+      empty.className = "portal-note";
+      empty.textContent = "No enquiries in this browser session yet.";
+      list.appendChild(empty);
+      return;
+    }
+    admissionLeads.forEach(function (lead) {
+      const row = document.createElement("div");
+      row.className = "lead-row";
+      const details = document.createElement("span");
+      details.textContent = lead.name + " · " + lead.studentClass + " · " + lead.mobile;
+      const timestamp = document.createElement("small");
+      timestamp.textContent = lead.created + " · " + lead.source;
+      row.append(details, timestamp);
+      list.appendChild(row);
+    });
+  }
+
+  function openWhatsAppDraft(message, phone) {
+    const destination = phone ? "https://wa.me/" + phone : "https://wa.me/";
+    const link = document.createElement("a");
+    link.href = destination + "?text=" + encodeURIComponent(message);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
+  function printElement(element) {
+    if (!element || element.hidden) return;
+    document.querySelectorAll(".print-target").forEach(function (target) {
+      target.classList.remove("print-target");
+    });
+    element.classList.add("print-target");
+    document.body.classList.add("printing-preview");
+    function cleanUp() {
+      document.body.classList.remove("printing-preview");
+      element.classList.remove("print-target");
+    }
+    window.addEventListener("afterprint", cleanUp, { once: true });
+    window.setTimeout(cleanUp, 30000);
+    window.print();
   }
 
   function openModal(content) {
@@ -201,6 +280,7 @@
         if (!form.reportValidity()) return;
         const values = new FormData(form);
         const name = values.get("student");
+        addAdmissionLead(name, values.get("class"), values.get("mobile"), "Callback request");
         const message = "Hello SP PUBLIC, I would like to enquire about admissions.\nStudent: " +
           name + "\nClass: " + values.get("class") + "\nMobile: " + values.get("mobile") +
           "\nVillage / area: " + values.get("area");
@@ -243,7 +323,13 @@
   }
 
   function adminLoginMarkup() {
-    return '<div class="admin-login-form"><span class="eyebrow">School website tools</span><h2 id="modal-title">Admin Login</h2><p>Enter the demo PIN to open the local website settings dashboard.</p><form data-admin-login><label for="admin-pin">Demo PIN<input id="admin-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required></label><p class="admin-error" data-admin-error role="status" aria-live="polite"></p><button class="button button-primary" type="submit">Open dashboard</button></form><p class="admin-footnote">Demo PIN is 1234. This client-side demo does not provide production-grade access control.</p></div>';
+    let pinBoxes = "";
+    for (let index = 0; index < 4; index += 1) {
+      pinBoxes += '<input class="pin-box" type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="' +
+        (index === 0 ? "one-time-code" : "off") + '" aria-label="PIN digit ' + (index + 1) + '" data-pin-box required>';
+    }
+    return '<div class="admin-login-form"><span class="eyebrow">Secure principal access</span><h2 id="modal-title">Principal Portal</h2><p>Enter your 4-digit access PIN.</p><form data-admin-login><div class="pin-pad" role="group" aria-label="Four digit principal PIN">' +
+      pinBoxes + '</div><p class="admin-error" data-admin-error role="status" aria-live="polite"></p><button class="button button-primary" type="submit">Unlock Principal Portal</button></form><p class="admin-footnote">Verification uses Web Crypto SHA-256. This static-site demo is not production authentication; secure access requires a server-side verifier.</p></div>';
   }
 
   function adminDashboardMarkup() {
@@ -251,28 +337,135 @@
       const currentImage = siteSettings.gallery[slot] || document.querySelector('[data-gallery-slot="' + slot + '"] img').src;
       return '<label class="gallery-upload"><img src="' + escapeHtml(currentImage) + '" alt="' + gallerySlots[slot] + ' preview" data-gallery-preview="' + slot + '"><span>' + gallerySlots[slot] + '<input type="file" accept="image/*" data-gallery-upload="' + slot + '"><small class="admin-error" data-gallery-status="' + slot + '" role="status"></small></span></label>';
     }).join("");
-    return '<div class="admin-dashboard"><span class="eyebrow">Local website controls</span><h2 id="modal-title">Admin Dashboard</h2><p>Changes are saved in this browser and reflected on this page. They are not published to other visitors.</p><form class="admin-settings-form" data-admin-settings><label class="admin-field">School contact phone (digits only)<input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" value="' + siteSettings.phone + '" required></label><label class="admin-field">Admission notice<input name="notice" type="text" maxlength="120" value="' + escapeHtml(siteSettings.notice) + '" required></label><button class="button button-primary" type="submit">Save contact &amp; notice</button></form><h3>Campus gallery</h3><div class="gallery-upload-grid">' + uploads + '</div><p class="admin-footnote">Choose building, classroom, lab, bus or sports-ground photos. Images are resized and stored in local browser storage (max file size 3 MB). Use campus-only photos; avoid student close-ups. <button class="admin-login" type="button" data-admin-logout>Back to login</button></p></div>';
+    return '<div class="admin-dashboard"><span class="eyebrow">Local website controls</span><h2 id="modal-title">Principal Control Panel</h2><p>Settings and photos are stored in this browser only. Enquiry leads remain in memory for this page session.</p><form class="admin-settings-form" data-admin-settings><label class="admin-field">School contact phone (digits only)<input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" value="' + siteSettings.phone + '" required></label><label class="admin-field">Admission notice<input name="notice" type="text" maxlength="120" value="' + escapeHtml(siteSettings.notice) + '" required></label><label class="admin-field">Holiday notice<input name="holiday" type="text" maxlength="120" value="' + escapeHtml(siteSettings.holidayNotice) + '" required></label><button class="button button-primary" type="submit">Save website notices &amp; phone</button></form><h3>Campus gallery</h3><div class="gallery-upload-grid">' + uploads + '</div><h3>Admission leads · this session</h3><div class="lead-list" data-admission-leads></div><p class="admin-footnote">Choose campus building, classroom, lab, bus or sports-ground photos (max file size 3 MB). Avoid student close-ups. <button class="admin-login" type="button" data-admin-logout>Back to login</button></p></div>';
   }
 
   function openAdminLogin() {
     openModal(adminLoginMarkup());
   }
 
+  async function verifyPrincipalPin(pin) {
+    if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
+      throw new Error("Web Crypto is unavailable in this browser context.");
+    }
+    const bytes = new TextEncoder().encode(pin);
+    const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+    const actual = Array.from(new Uint8Array(digest)).map(function (byte) {
+      return byte.toString(16).padStart(2, "0");
+    }).join("");
+    let difference = actual.length ^ principalPinDigest.length;
+    for (let index = 0; index < principalPinDigest.length; index += 1) {
+      difference |= actual.charCodeAt(index) ^ principalPinDigest.charCodeAt(index);
+    }
+    return difference === 0;
+  }
+
   function initializeAdminForms() {
     const loginForm = modalContent.querySelector("[data-admin-login]");
     if (loginForm) {
-      loginForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        const pin = new FormData(loginForm).get("pin");
-        if (pin !== "1234") {
-          modalContent.querySelector("[data-admin-error]").textContent = "That PIN did not match. Please try again.";
-          loginForm.elements.pin.focus();
+      const pinBoxes = Array.from(loginForm.querySelectorAll("[data-pin-box]"));
+      const error = modalContent.querySelector("[data-admin-error]");
+      const submitButton = loginForm.querySelector("button[type='submit']");
+      let requestPending = false;
+      function setPinDigits(digits) {
+        const cleanDigits = digits.replace(/\D/g, "").slice(0, 4);
+        pinBoxes.forEach(function (box, index) {
+          box.value = cleanDigits[index] || "";
+        });
+        const nextBox = pinBoxes[Math.min(cleanDigits.length, pinBoxes.length - 1)];
+        nextBox.focus();
+        if (cleanDigits.length === 4) {
+          requestPending = true;
+          window.setTimeout(function () {
+            requestPending = false;
+            loginForm.requestSubmit();
+          }, 0);
+        }
+      }
+      pinBoxes.forEach(function (box, index) {
+        box.addEventListener("input", function () {
+          const digits = box.value.replace(/\D/g, "");
+          if (digits.length > 1) {
+            setPinDigits(digits);
+            return;
+          }
+          box.value = digits.slice(0, 1);
+          if (box.value && index < pinBoxes.length - 1) pinBoxes[index + 1].focus();
+          if (pinBoxes.every(function (pinBox) { return pinBox.value.length === 1; }) && !requestPending) {
+            requestPending = true;
+            window.setTimeout(function () {
+              requestPending = false;
+              loginForm.requestSubmit();
+            }, 0);
+          }
+        });
+        box.addEventListener("keydown", function (event) {
+          if (event.key === "Backspace" && !box.value && index > 0) pinBoxes[index - 1].focus();
+        });
+        box.addEventListener("paste", function (event) {
+          const pasted = event.clipboardData && event.clipboardData.getData("text");
+          if (!pasted) return;
+          event.preventDefault();
+          setPinDigits(pasted);
+        });
+      });
+      function updateLockout() {
+        const remaining = Math.max(0, Math.ceil((principalLockUntil - Date.now()) / 1000));
+        if (remaining === 0) {
+          window.clearInterval(principalLockTimer);
+          principalLockTimer = null;
+          principalAttempts = 0;
+          principalLockUntil = 0;
+          pinBoxes.forEach(function (box) { box.disabled = false; });
+          submitButton.disabled = false;
+          error.textContent = "You may try again.";
           return;
         }
+        pinBoxes.forEach(function (box) { box.disabled = true; });
+        submitButton.disabled = true;
+        error.textContent = "Too many attempts. Try again in " + remaining + " seconds.";
+      }
+      if (Date.now() < principalLockUntil) {
+        window.clearInterval(principalLockTimer);
+        updateLockout();
+        principalLockTimer = window.setInterval(updateLockout, 1000);
+      }
+      loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        requestPending = false;
+        if (Date.now() < principalLockUntil) {
+          updateLockout();
+          return;
+        }
+        const pin = pinBoxes.map(function (box) { return box.value; }).join("");
+        let isValid;
+        try {
+          isValid = await verifyPrincipalPin(pin);
+        } catch (verificationError) {
+          error.textContent = "PIN verification is unavailable. Open this site in a secure browser context.";
+          return;
+        }
+        if (!isValid) {
+          principalAttempts += 1;
+          pinBoxes.forEach(function (box) { box.value = ""; });
+          if (principalAttempts >= 3) {
+            principalLockUntil = Date.now() + 60000;
+            pinBoxes.forEach(function (box) { box.disabled = true; });
+            submitButton.disabled = true;
+            updateLockout();
+            principalLockTimer = window.setInterval(updateLockout, 1000);
+            return;
+          }
+          error.textContent = "PIN not recognized. " + (3 - principalAttempts) + " attempt(s) remaining.";
+          pinBoxes[0].focus();
+          return;
+        }
+        principalAttempts = 0;
         modalContent.innerHTML = adminDashboardMarkup();
         modal.classList.add("admin-modal");
         initializeAdminForms();
         initializeImages(modal);
+        renderAdmissionLeads();
         modalContent.querySelector('[name="phone"]').focus();
       });
     }
@@ -290,14 +483,20 @@
           return;
         }
         const notice = String(formData.get("notice")).trim();
-        if (!notice) {
-          showToast("Enter an admission notice before saving.");
+        const holidayNotice = String(formData.get("holiday")).trim();
+        if (!notice || !holidayNotice) {
+          showToast("Enter both admissions and holiday notices before saving.");
           return;
         }
-        const nextSettings = { phone: phone, notice: notice.slice(0, 120), gallery: siteSettings.gallery };
+        const nextSettings = {
+          phone: phone,
+          notice: notice.slice(0, 120),
+          holidayNotice: holidayNotice.slice(0, 120),
+          gallery: siteSettings.gallery
+        };
         if (!saveSiteSettings(nextSettings)) return;
         applySiteSettings();
-        showToast("Contact number and admission notice updated on this page.");
+        showToast("Contact number and school notices updated on this page.");
       });
     }
 
@@ -342,7 +541,12 @@
               const imageData = canvas.toDataURL("image/jpeg", .78);
               const nextGallery = Object.assign({}, siteSettings.gallery);
               nextGallery[slot] = imageData;
-              const nextSettings = { phone: siteSettings.phone, notice: siteSettings.notice, gallery: nextGallery };
+              const nextSettings = {
+                phone: siteSettings.phone,
+                notice: siteSettings.notice,
+                holidayNotice: siteSettings.holidayNotice,
+                gallery: nextGallery
+              };
               if (!saveSiteSettings(nextSettings)) {
                 status.textContent = "Could not save this image; browser storage may be full.";
                 return;
@@ -367,8 +571,83 @@
       modalContent.innerHTML = adminLoginMarkup();
       modal.classList.remove("admin-modal");
       initializeAdminForms();
-      modalContent.querySelector("#admin-pin").focus();
+      modalContent.querySelector("[data-pin-box]").focus();
     });
+  }
+
+  function makeQrBadge(value) {
+    const namespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(namespace, "svg");
+    const modules = 21;
+    svg.setAttribute("viewBox", "0 0 25 25");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Decorative QR-style demo badge, not scannable");
+    svg.classList.add("qr-code-art");
+    const background = document.createElementNS(namespace, "rect");
+    background.setAttribute("width", "25");
+    background.setAttribute("height", "25");
+    background.setAttribute("fill", "#fff");
+    svg.appendChild(background);
+
+    let seed = 0;
+    for (let index = 0; index < value.length; index += 1) {
+      seed = (seed * 31 + value.charCodeAt(index)) >>> 0;
+    }
+    function finderModule(row, column) {
+      const origins = [{ row: 0, column: 0 }, { row: 0, column: 14 }, { row: 14, column: 0 }];
+      for (let index = 0; index < origins.length; index += 1) {
+        const origin = origins[index];
+        const localRow = row - origin.row;
+        const localColumn = column - origin.column;
+        if (localRow < 0 || localRow > 6 || localColumn < 0 || localColumn > 6) continue;
+        return localRow === 0 || localRow === 6 || localColumn === 0 || localColumn === 6 ||
+          (localRow >= 2 && localRow <= 4 && localColumn >= 2 && localColumn <= 4);
+      }
+      return null;
+    }
+    for (let row = 0; row < modules; row += 1) {
+      for (let column = 0; column < modules; column += 1) {
+        const finder = finderModule(row, column);
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        if (finder === false || (finder === null && (seed & 3) < 2)) continue;
+        const block = document.createElementNS(namespace, "rect");
+        block.setAttribute("x", String(column + 2));
+        block.setAttribute("y", String(row + 2));
+        block.setAttribute("width", "1");
+        block.setAttribute("height", "1");
+        block.setAttribute("fill", "#0b2850");
+        svg.appendChild(block);
+      }
+    }
+    return svg;
+  }
+
+  function updateStudentDocuments(form) {
+    const preview = document.querySelector("[data-id-preview]");
+    if (!form.checkValidity()) {
+      preview.hidden = true;
+      return;
+    }
+    const values = new FormData(form);
+    const name = String(values.get("studentName")).trim();
+    const studentClass = String(values.get("studentClass"));
+    const roll = String(values.get("rollNumber")).trim();
+    if (!name || !studentClass || !roll) {
+      preview.hidden = true;
+      return;
+    }
+
+    preview.hidden = false;
+    preview.querySelector("[data-id-name]").textContent = name;
+    preview.querySelector("[data-id-class]").textContent = studentClass;
+    preview.querySelector("[data-id-roll]").textContent = roll;
+    preview.querySelector("[data-receipt-name]").textContent = name;
+    preview.querySelector("[data-receipt-class]").textContent = studentClass;
+    preview.querySelector("[data-receipt-roll]").textContent = roll;
+    preview.querySelector("[data-receipt-month]").textContent =
+      new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(new Date());
+    const qrContainer = preview.querySelector("[data-id-qr]");
+    qrContainer.replaceChildren(makeQrBadge(name + "|" + studentClass + "|" + roll));
   }
 
   function initializePortal() {
@@ -474,6 +753,170 @@
         stat.append(label, value);
         result.appendChild(stat);
       });
+    });
+
+    const idForm = document.querySelector("[data-id-form]");
+    idForm.addEventListener("input", function () { updateStudentDocuments(idForm); });
+    idForm.addEventListener("change", function () { updateStudentDocuments(idForm); });
+    idForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!idForm.reportValidity()) return;
+      updateStudentDocuments(idForm);
+    });
+    document.querySelector("[data-print-id]").addEventListener("click", function () {
+      printElement(document.querySelector("[data-id-preview]"));
+    });
+  }
+
+  function initializeAutomationSuite() {
+    const admissionForm = document.querySelector("[data-suite-admission]");
+    const admissionResult = document.querySelector("[data-suite-admission-result]");
+    admissionForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!admissionForm.reportValidity()) return;
+      const values = new FormData(admissionForm);
+      const name = String(values.get("student")).trim();
+      const studentClass = String(values.get("class"));
+      const mobile = String(values.get("mobile"));
+      const applicationNumber = "SP-2027-" + String(applicationSequence).padStart(3, "0");
+      applicationSequence += 1;
+      addAdmissionLead(name, studentClass, mobile, "Online admission");
+      const message = "SP PUBLIC admission enquiry received.\nApplication #" + applicationNumber +
+        "\nStudent: " + name + "\nClass: " + studentClass + "\nParent mobile: " + mobile;
+      const title = document.createElement("b");
+      title.textContent = "Application #" + applicationNumber + " Received Successfully!";
+      const details = document.createElement("p");
+      details.textContent = name + " · " + studentClass + " · Your sample application receipt is ready.";
+      const whatsapp = document.createElement("a");
+      whatsapp.className = "suite-button suite-whatsapp-button";
+      whatsapp.href = "https://wa.me/" + siteSettings.phone + "?text=" + encodeURIComponent(message);
+      whatsapp.target = "_blank";
+      whatsapp.rel = "noopener noreferrer";
+      whatsapp.textContent = "Send receipt on WhatsApp";
+      admissionResult.replaceChildren(title, details, whatsapp);
+      admissionResult.hidden = false;
+      showToast("Demo application receipt created. It has not been submitted to the school.");
+    });
+
+    document.querySelector("[data-upi-qr]").replaceChildren(makeQrBadge("SPPUBLIC-DEMO-UPI-2300"));
+    document.querySelector("[data-pay-fee]").addEventListener("click", function () {
+      const preview = document.querySelector("[data-suite-fee-preview]");
+      const receipt = document.createElement("div");
+      receipt.className = "suite-fee-receipt print-target";
+      const heading = document.createElement("b");
+      heading.textContent = "SP PUBLIC · Sample fee receipt";
+      const amount = document.createElement("strong");
+      amount.textContent = "₹2,300";
+      const note = document.createElement("small");
+      note.textContent = "DEMO ONLY · No payment has been processed or recorded.";
+      const printButton = document.createElement("button");
+      printButton.type = "button";
+      printButton.className = "suite-print-button";
+      printButton.textContent = "Print / Save PDF";
+      printButton.addEventListener("click", function () { printElement(receipt); });
+      receipt.append(heading, amount, note, printButton);
+      preview.replaceChildren(receipt);
+      preview.hidden = false;
+      showToast("Sample fee receipt preview created. No payment was made.");
+    });
+
+    document.querySelectorAll("[data-suite-status]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const roll = button.dataset.suiteStatus;
+        suiteAttendance[roll] = !suiteAttendance[roll];
+        button.textContent = suiteAttendance[roll] ? "Present" : "Absent";
+        button.classList.toggle("present", suiteAttendance[roll]);
+        button.classList.toggle("absent", !suiteAttendance[roll]);
+        button.setAttribute("aria-pressed", String(suiteAttendance[roll]));
+        button.closest(".suite-student-row").classList.toggle("student-absent", !suiteAttendance[roll]);
+      });
+    });
+
+    const suiteAlertResult = document.querySelector("[data-suite-alert-result]");
+    document.querySelector("[data-suite-auto-check]").addEventListener("click", function () {
+      suiteAlertResult.replaceChildren();
+      const absentRolls = Object.keys(suiteAttendance).filter(function (roll) {
+        return !suiteAttendance[roll];
+      });
+      if (!absentRolls.length) {
+        const message = document.createElement("p");
+        message.textContent = "All four sample students are marked present. No alert drafts to preview.";
+        suiteAlertResult.appendChild(message);
+      } else {
+        absentRolls.forEach(function (roll) {
+          const studentRow = document.querySelector('[data-suite-student="' + roll + '"]');
+          const studentName = studentRow.querySelector("span").childNodes[0].textContent.trim();
+          const card = document.createElement("div");
+          card.className = "suite-alert-card";
+          const alert = document.createElement("p");
+          alert.textContent = "SP PUBLIC Alert: Your ward " + studentName +
+            " has not reached school by 10:00 AM.";
+          const send = document.createElement("button");
+          send.type = "button";
+          send.textContent = "Send on WhatsApp";
+          send.addEventListener("click", function () {
+            openWhatsAppDraft(alert.textContent);
+            showToast("WhatsApp draft opened. Choose a parent and send it manually.");
+          });
+          card.append(alert, send);
+          suiteAlertResult.appendChild(card);
+        });
+      }
+      suiteAlertResult.hidden = false;
+    });
+
+    const reports = {
+      "101": { name: "Aarav Sharma", studentClass: "Class 5", marks: [["English", 88], ["Mathematics", 94], ["Science", 91], ["Social Studies", 86]] },
+      "102": { name: "Sana Verma", studentClass: "Class 5", marks: [["English", 93], ["Mathematics", 89], ["Science", 95], ["Social Studies", 90]] },
+      "103": { name: "Rohan Singh", studentClass: "Class 6", marks: [["English", 84], ["Mathematics", 92], ["Science", 87], ["Social Studies", 90]] },
+      "104": { name: "Meera Gupta", studentClass: "Class 6", marks: [["English", 96], ["Mathematics", 91], ["Science", 94], ["Social Studies", 93]] }
+    };
+    const reportForm = document.querySelector("[data-report-form]");
+    const reportResult = document.querySelector("[data-report-result]");
+    reportForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!reportForm.reportValidity()) return;
+      const roll = String(new FormData(reportForm).get("roll"));
+      const student = reports[roll];
+      if (!student) return;
+      const report = document.createElement("article");
+      report.className = "report-mark-sheet";
+      const header = document.createElement("header");
+      const title = document.createElement("b");
+      title.textContent = "SP PUBLIC · STUDENT MARKSHEET";
+      const subtitle = document.createElement("small");
+      subtitle.textContent = student.name + " · " + student.studentClass + " · Roll " + roll;
+      header.append(title, subtitle);
+      const table = document.createElement("table");
+      table.innerHTML = "<thead><tr><th>Subject</th><th>Marks / 100</th></tr></thead>";
+      const body = document.createElement("tbody");
+      student.marks.forEach(function (mark) {
+        const row = document.createElement("tr");
+        const subject = document.createElement("td");
+        const score = document.createElement("td");
+        subject.textContent = mark[0];
+        score.textContent = String(mark[1]);
+        row.append(subject, score);
+        body.appendChild(row);
+      });
+      table.appendChild(body);
+      const disclaimer = document.createElement("p");
+      disclaimer.textContent = "SAMPLE REPORT · NOT AN OFFICIAL SCHOOL RECORD";
+      const printButton = document.createElement("button");
+      printButton.type = "button";
+      printButton.className = "suite-print-button";
+      printButton.textContent = "Print / Save as PDF";
+      printButton.addEventListener("click", function () { printElement(report); });
+      report.append(header, table, disclaimer, printButton);
+      reportResult.replaceChildren(report);
+      reportResult.hidden = false;
+    });
+
+    document.querySelector("[data-broadcast-holiday]").addEventListener("click", function () {
+      openWhatsAppDraft(siteSettings.holidayNotice + " — SP PUBLIC, Gurauliya Bazar");
+      const status = document.querySelector("[data-holiday-status]");
+      status.textContent = "WhatsApp draft opened · not sent";
+      showToast("Holiday notice draft opened. Select the parent group and send it manually.");
     });
   }
 
@@ -627,6 +1070,7 @@
   });
 
   document.querySelectorAll(".feature-card").forEach(function (card) {
+    let motionTimer;
     card.addEventListener("pointermove", function (event) {
       if (event.pointerType === "touch") return;
       const rect = card.getBoundingClientRect();
@@ -634,12 +1078,26 @@
       const tiltY = (event.clientX - rect.left - rect.width / 2) / rect.width * 4;
       card.style.transform = "perspective(700px) rotateX(" + tiltX + "deg) rotateY(" + tiltY + "deg) translateY(-3px)";
     });
-    card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    card.addEventListener("pointerdown", function () {
+      window.clearTimeout(motionTimer);
+      card.classList.add("is-energized");
+    });
+    card.addEventListener("pointerup", function () {
+      window.clearTimeout(motionTimer);
+      motionTimer = window.setTimeout(function () { card.classList.remove("is-energized"); }, 900);
+    });
+    card.addEventListener("pointercancel", function () { card.classList.remove("is-energized"); });
+    card.addEventListener("pointerleave", function () {
+      card.style.transform = "";
+      card.classList.remove("is-energized");
+      window.clearTimeout(motionTimer);
+    });
   });
 
   siteSettings = loadSiteSettings();
   applySiteSettings();
   initializePortal();
+  initializeAutomationSuite();
   initializeCounters();
 
   if ("IntersectionObserver" in window) {
@@ -664,4 +1122,28 @@
   document.getElementById("year").textContent = String(new Date().getFullYear());
   initializeAdmissionForms();
   initializeImages(document);
+  const preloader = document.getElementById("royal-preloader");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function dismissPreloader() {
+    if (!preloader || !preloader.isConnected) return;
+    document.body.classList.remove("preloading");
+    if (prefersReducedMotion) {
+      preloader.remove();
+      return;
+    }
+    preloader.classList.add("is-leaving");
+    function removeAfterTransition(event) {
+      if (event.target !== preloader) return;
+      preloader.removeEventListener("transitionend", removeAfterTransition);
+      preloader.remove();
+    }
+    preloader.addEventListener("transitionend", removeAfterTransition);
+    window.setTimeout(function () {
+      if (preloader.isConnected) preloader.remove();
+    }, 1000);
+  }
+  if (preloader) {
+    const delay = prefersReducedMotion ? 0 : 380;
+    window.setTimeout(dismissPreloader, delay);
+  }
 })();
