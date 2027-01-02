@@ -12,19 +12,34 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="preloading">
-  <div class="royal-preloader" id="royal-preloader" role="status" aria-label="SP PUBLIC • Gurauliya Bazar">
+  <div class="royal-preloader" id="royal-preloader" role="dialog" aria-modal="true" aria-labelledby="preloader-title">
+    <button class="preloader-skip" type="button" data-skip-preloader>Skip <span aria-hidden="true">→</span></button>
+    <div class="preloader-particles" aria-hidden="true">
+      <i class="gold-particle particle-one"></i><i class="gold-particle particle-two"></i>
+      <i class="gold-particle particle-three"></i><i class="gold-particle particle-four"></i>
+      <i class="gold-particle particle-five"></i><i class="gold-particle particle-six"></i>
+      <i class="gold-particle particle-seven"></i><i class="gold-particle particle-eight"></i>
+    </div>
     <div class="preloader-content">
-      <div class="preloader-crest-wrap">
-        <span class="preloader-shimmer" aria-hidden="true"></span>
-        <svg class="preloader-crest" viewBox="0 0 100 100" role="img" aria-label="SP PUBLIC golden shield crest">
-          <path class="preloader-laurel" d="M22 76C7 57 11 31 29 18m49 58c15-19 11-45-7-58M20 66l14-3-4 14m-9-27 14-3-4 14m-3-24 13 3-7 11m48 29-14-3 4 14m9-27-14-3 4 14m3-24-13 3 7 11"/>
-          <path class="preloader-shield" d="m50 17 25 9v22c0 18-10 29-25 38-15-9-25-20-25-38V26z"/>
-          <path class="preloader-book" d="M34 54c6-3 11-2 16 1 5-3 10-4 16-1v10c-6-3-11-2-16 1-5-3-10-4-16-1zM50 55v10"/>
-          <text x="50" y="48" text-anchor="middle" class="preloader-monogram">SP</text>
+      <div class="preloader-emblem">
+        <span class="preloader-ring" aria-hidden="true"></span>
+        <svg class="preloader-crest" viewBox="0 0 92 92" role="img" aria-label="SP PUBLIC golden laurel and shield crest">
+          <path class="preloader-laurel" d="M17 72C5 55 8 31 25 17m50 55c12-17 9-41-8-55M15 62l13-3-4 13m-8-25 13-3-4 13m-3-23 13 3-7 11m51 24-13-3 4 13m8-25-13-3 4 13m3-23-13 3 7 11M20 76c14 8 38 8 52 0"/>
+          <path class="preloader-shield" d="M46 15 68 23v23c0 16-9 25-22 33-13-8-22-17-22-33V23z"/>
+          <path class="preloader-book" d="M31 53c6-3 11-2 15 1 4-3 9-4 15-1v9c-6-3-11-2-15 1-4-3-9-4-15-1zM46 54v9"/>
+          <text x="46" y="47" text-anchor="middle" class="preloader-monogram">SP</text>
+          <path class="preloader-star" d="m46 4 2.2 5 5.5.5-4.1 3.7 1.2 5.4-4.8-2.8-4.8 2.8 1.2-5.4-4.1-3.7 5.5-.5z"/>
         </svg>
       </div>
-      <strong>SP PUBLIC</strong>
-      <span class="preloader-location">• Gurauliya Bazar</span>
+      <p class="preloader-eyebrow">WELCOME TO</p>
+      <h1 class="preloader-title" id="preloader-title"><span>SP PUBLIC</span> <b>SCHOOL</b></h1>
+      <p class="preloader-location">Gurauliya Bazar, Kushinagar <i>•</i> Learn <i>•</i> Grow <i>•</i> Excel</p>
+      <div class="preloader-loading">
+        <div class="preloader-progress" role="progressbar" aria-label="Welcome animation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span data-preloader-progress></span>
+        </div>
+        <div class="preloader-progress-copy"><span>Opening the doors to possibility</span><span data-preloader-percent>0%</span></div>
+      </div>
     </div>
   </div>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -213,7 +228,7 @@
     <section class="vision-section" id="vision">
       <div class="vision-inner page-width">
         <div class="vision-image reveal"><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&amp;fit=crop&amp;w=1000&amp;q=86" alt="Teacher guiding students in their classroom" loading="lazy"><div class="vision-seal"><svg class="icon"><use href="#i-laurel"/></svg><span>Learn<br>with heart</span></div></div>
-        <div class="vision-copy reveal"><span class="eyebrow">A note from our school</span><h2>Education that sees the <span>whole child.</span></h2><p class="vision-quote">“A good education does more than open doors. It helps every child find the courage to walk through them.”</p><p>At SP PUBLIC, we bring strong academics together with creativity, character and care. We want every student to feel known, supported and ready to make their own mark on the world.</p><div class="principal"><span class="principal-mark">SP</span><span><b>With warm regards</b><small>Principal, SP PUBLIC</small></span></div><a class="button button-primary" href="#admissions">Meet us at school <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
+        <div class="vision-copy reveal"><span class="eyebrow">Principal’s Vision &amp; Campus Excellence</span><h2>A strong foundation.<br><span>A brighter future.</span></h2><div class="principal-desk"><span class="principal-desk-label">From the Principal’s Desk</span><p class="vision-quote">“Our purpose is to help every child learn with confidence, grow with character and contribute with compassion.”</p><div class="principal"><span class="principal-mark">SP</span><span><b>With warm regards</b><small>Principal, SP PUBLIC</small></span></div></div><p>At SP PUBLIC, we bring strong academics together with creativity, character and care. We want every student to feel known, supported and ready to make their own mark on the world.</p><a class="button button-primary" href="#admissions">Meet us at school <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
       </div>
     </section>
 
