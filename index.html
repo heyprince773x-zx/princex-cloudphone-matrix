@@ -59,7 +59,7 @@
   <main>
     <section class="hero page-width" id="home">
       <div class="hero-copy reveal">
-        <span class="admission-badge"><span class="badge-rays" aria-hidden="true">✦</span><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg> Admissions Open 2027–28 <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <span class="admission-badge"><span class="badge-rays" aria-hidden="true">✦</span><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg> <span data-admission-notice>Admissions Open 2027–28</span> <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         <h1>Modern Education<br>for <span>Tomorrow’s</span><br>Innovators</h1>
         <p class="motto"><i></i> Learn <b>•</b> Grow <b>•</b> Excel <i></i></p>
         <p class="hero-description">At SP PUBLIC, we nurture young minds with cutting-edge learning, values and vision.</p>
@@ -99,12 +99,14 @@
 
     <section class="trust-wrap page-width reveal" id="trust">
       <div class="trust-list">
-        <div class="trust-item"><span class="trust-icon gold"><svg class="icon"><use href="#i-laurel"/></svg></span><span><b>100%</b><small>Board Results</small></span></div>
-        <div class="trust-item"><span class="trust-icon blue"><svg class="icon"><use href="#i-users"/></svg></span><span><b>Expert Faculty</b><small>Here for every learner</small></span></div>
+        <div class="trust-item"><span class="trust-icon gold"><svg class="icon"><use href="#i-laurel"/></svg></span><span><b><span data-counter="100" data-counter-suffix="%">100%</span></b><small>Board Results</small></span></div>
+        <div class="trust-item"><span class="trust-icon blue"><svg class="icon"><use href="#i-users"/></svg></span><span><b><span data-counter="500" data-counter-suffix="+">500+</span></b><small>Students</small></span></div>
+        <div class="trust-item"><span class="trust-icon gold"><svg class="icon"><use href="#i-bus"/></svg></span><span><b><span data-counter="15" data-counter-suffix="+">15+</span></b><small>GPS Buses</small></span></div>
+        <div class="trust-item"><span class="trust-icon blue"><svg class="icon"><use href="#i-cap"/></svg></span><span><b>Expert Faculty</b><small>Here for every learner</small></span></div>
         <div class="trust-item"><span class="trust-icon gold"><svg class="icon"><use href="#i-star"/></svg></span><span><b>Safe &amp; Secure</b><small>A campus that cares</small></span></div>
         <div class="trust-item"><span class="trust-icon blue"><svg class="icon"><use href="#i-heart"/></svg></span><span><b>Caring Community</b><small>Growing together</small></span></div>
       </div>
-      <div class="quick-contact"><a class="contact-details" href="tel:+919876543210"><svg class="icon"><use href="#i-phone"/></svg><span><b>+91 98765 43210</b><small>admission@sppublic.in</small></span></a><a class="button button-light" href="#contact">Contact Us <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
+      <div class="quick-contact"><a class="contact-details" href="tel:+919876543210" data-school-phone-link><svg class="icon"><use href="#i-phone"/></svg><span><b data-school-phone>+91 98765 43210</b><small>admission@sppublic.in</small></span></a><a class="button button-light" href="#contact">Contact Us <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
     </section>
     <div class="signature page-width"><i></i><span>SP PUBLIC <b>•</b> GURAULIYA BAZAR</span><i></i></div>
 
@@ -133,15 +135,45 @@
     <section class="section facilities-section page-width" id="campus">
       <div class="section-heading centered reveal"><span class="eyebrow">Made for momentum</span><h2>Room to explore.<br><span>Space to shine.</span></h2><p>Thoughtful spaces and caring people give students the confidence to try, create and thrive.</p></div>
       <div class="campus-grid">
-        <article class="campus-card campus-wide reveal"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Welcoming classroom set up for collaborative learning" loading="lazy"><div class="campus-overlay"><span>01 / LEARN</span><h3>Bright minds, brighter ideas</h3></div></article>
-        <article class="campus-card reveal"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Student exploring technology in a modern lab" loading="lazy"><div class="campus-overlay"><span>02 / DISCOVER</span><h3>Curiosity in action</h3></div></article>
-        <article class="campus-card reveal"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Students playing together outdoors" loading="lazy"><div class="campus-overlay"><span>03 / PLAY</span><h3>Healthy minds, happy hearts</h3></div></article>
+        <article class="campus-card campus-wide reveal" data-gallery-slot="building"><img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="School campus building and landscaped grounds" loading="lazy"><div class="campus-overlay"><span>01 / OUR CAMPUS</span><h3>A welcoming place to learn</h3></div></article>
+        <article class="campus-card reveal" data-gallery-slot="classrooms"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Bright, well-equipped school classroom" loading="lazy"><div class="campus-overlay"><span>02 / CLASSROOMS</span><h3>Room for bright ideas</h3></div></article>
+        <article class="campus-card reveal" data-gallery-slot="labs"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="School science and technology lab equipment" loading="lazy"><div class="campus-overlay"><span>03 / LABS</span><h3>Explore and experiment</h3></div></article>
+        <article class="campus-card reveal" data-gallery-slot="buses"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="School buses ready for the student journey" loading="lazy"><div class="campus-overlay"><span>04 / GPS BUSES</span><h3>A safer school journey</h3></div></article>
+        <article class="campus-card reveal" data-gallery-slot="sports"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Outdoor sports field for school games" loading="lazy"><div class="campus-overlay"><span>05 / SPORTS GROUND</span><h3>Space to play and grow</h3></div></article>
+      </div>
+    </section>
+
+    <section class="section portal-section page-width" id="attendance">
+      <div class="section-heading centered reveal"><span class="eyebrow">Connected school community</span><h2>Attendance with<br><span>peace of mind.</span></h2><p>Preview our sample attendance and parent tracker tools. This demo does not connect to school records or send automatic alerts.</p></div>
+      <div class="portal-panel reveal">
+        <div class="portal-tabs" role="tablist" aria-label="Attendance portal">
+          <button class="portal-tab selected" type="button" role="tab" id="tab-teacher" aria-selected="true" aria-controls="teacher-panel" data-portal-tab="teacher">Teacher Attendance &amp; 10:00 AM Alert</button>
+          <button class="portal-tab" type="button" role="tab" id="tab-parent" aria-selected="false" aria-controls="parent-panel" data-portal-tab="parent">Parent Student Tracker</button>
+        </div>
+        <div class="portal-panel-content" id="teacher-panel" role="tabpanel" aria-labelledby="tab-teacher" data-portal-panel="teacher">
+          <div class="portal-intro"><div><span class="eyebrow">Teacher demo</span><h3>Class attendance</h3></div><span class="demo-tag">SAMPLE RECORDS ONLY</span></div>
+          <div class="attendance-list" aria-label="Sample student attendance">
+            <div class="attendance-row" data-attendance-row="101"><span class="student-avatar">A</span><span class="student-info"><b>Aarav Singh</b><small>Roll No. 101</small></span><button class="attendance-toggle present" type="button" data-attendance-toggle="101" aria-pressed="true">Present</button></div>
+            <div class="attendance-row" data-attendance-row="102"><span class="student-avatar">S</span><span class="student-info"><b>Sana Khan</b><small>Roll No. 102</small></span><button class="attendance-toggle present" type="button" data-attendance-toggle="102" aria-pressed="true">Present</button></div>
+            <div class="attendance-row" data-attendance-row="103"><span class="student-avatar">R</span><span class="student-info"><b>Rohan Verma</b><small>Roll No. 103</small></span><button class="attendance-toggle present" type="button" data-attendance-toggle="103" aria-pressed="true">Present</button></div>
+            <div class="attendance-row" data-attendance-row="104"><span class="student-avatar">M</span><span class="student-info"><b>Meera Gupta</b><small>Roll No. 104</small></span><button class="attendance-toggle present" type="button" data-attendance-toggle="104" aria-pressed="true">Present</button></div>
+            <div class="attendance-row" data-attendance-row="105"><span class="student-avatar">K</span><span class="student-info"><b>Kabir Ali</b><small>Roll No. 105</small></span><button class="attendance-toggle present" type="button" data-attendance-toggle="105" aria-pressed="true">Present</button></div>
+          </div>
+          <div class="portal-actions"><button class="button button-primary" type="button" data-simulate-alert>Simulate 10:00 AM Auto-Check</button><span class="portal-note">Demo only — no SMS or WhatsApp messages are sent automatically.</span></div>
+          <div class="alert-previews" data-alert-previews aria-live="polite" aria-label="Parent alert preview"><p class="portal-empty">Mark a sample student absent, then simulate the 10:00 AM check to preview an alert.</p></div>
+        </div>
+        <div class="portal-panel-content" id="parent-panel" role="tabpanel" aria-labelledby="tab-parent" data-portal-panel="parent" hidden>
+          <div class="portal-intro"><div><span class="eyebrow">Parent demo</span><h3>Student tracker</h3></div><span class="demo-tag">SAMPLE RECORDS ONLY</span></div>
+          <p class="portal-note">Enter sample roll number 101 or 102 to view example details. No real student information is used.</p>
+          <form class="tracker-form" data-tracker-form><label for="tracker-roll">Student roll number</label><div class="tracker-input-row"><input id="tracker-roll" name="roll" inputmode="numeric" pattern="[0-9]{1,6}" placeholder="Try 101 or 102" required><button class="button button-primary" type="submit">Check details</button></div><p class="tracker-error" data-tracker-error role="status" hidden></p></form>
+          <div class="tracker-result" data-tracker-result aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
     <section class="admissions-section" id="admissions">
       <div class="admissions-inner page-width">
-        <div class="admissions-copy reveal"><span class="eyebrow eyebrow-light">Admissions open 2027–28</span><h2>Let their next chapter<br><span>start right here.</span></h2><p>Tell us a little about your family and our admissions team will help you take the next step.</p><div class="admissions-perk"><span><svg class="icon"><use href="#i-check"/></svg></span>Friendly, no-pressure guidance from our team</div><a class="whatsapp-link" href="https://wa.me/919876543210?text=Hello%20SP%20PUBLIC%2C%20I%20would%20like%20to%20know%20about%20admissions." target="_blank" rel="noopener noreferrer">Prefer WhatsApp? Start a conversation <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
+        <div class="admissions-copy reveal"><span class="eyebrow eyebrow-light" data-admission-notice>Admissions Open 2027–28</span><h2>Let their next chapter<br><span>start right here.</span></h2><p>Tell us a little about your family and our admissions team will help you take the next step.</p><div class="admissions-perk"><span><svg class="icon"><use href="#i-check"/></svg></span>Friendly, no-pressure guidance from our team</div><a class="whatsapp-link" href="https://wa.me/919876543210?text=Hello%20SP%20PUBLIC%2C%20I%20would%20like%20to%20know%20about%20admissions." data-school-whatsapp target="_blank" rel="noopener noreferrer">Prefer WhatsApp? Start a conversation <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
         <form class="admission-form reveal" data-admission-form>
           <div class="form-heading"><span class="form-kicker">TAKE THE FIRST STEP</span><h3>Request a call back</h3><p>We’ll get back to you as soon as we can.</p></div>
           <label>Student’s name<input name="student" type="text" placeholder="e.g. Aarav Singh" autocomplete="name" required></label>
@@ -159,7 +191,7 @@
     <div class="footer-main page-width">
       <a class="footer-brand" href="#home"><span class="footer-monogram">SP</span><span><b>SP PUBLIC</b><small>LEARN • GROW • EXCEL</small></span></a>
       <div class="footer-address"><span class="footer-label">COME SAY HELLO</span><p>SP Public, Gurauliya Bazar,<br>District Kushinagar, Uttar Pradesh</p><a href="https://maps.google.com/?q=SP+Public+Gurauliya+Bazar+Kushinagar" target="_blank" rel="noopener noreferrer">Find us on the map <svg class="icon arrow"><use href="#i-arrow"/></svg></a></div>
-      <div class="footer-contact"><span class="footer-label">WE’RE HERE TO HELP</span><a href="tel:+919876543210">+91 98765 43210</a><a href="mailto:admission@sppublic.in">admission@sppublic.in</a><button type="button" class="footer-apply" data-open-admission>Start an admission enquiry <svg class="icon arrow"><use href="#i-arrow"/></svg></button></div>
+      <div class="footer-contact"><span class="footer-label">WE’RE HERE TO HELP</span><a href="tel:+919876543210" data-school-phone-link data-school-phone>+91 98765 43210</a><a href="mailto:admission@sppublic.in">admission@sppublic.in</a><button type="button" class="footer-apply" data-open-admission>Start an admission enquiry <svg class="icon arrow"><use href="#i-arrow"/></svg></button><button type="button" class="admin-login" data-open-admin>Admin Login</button></div>
     </div>
     <div class="footer-bottom page-width"><span>© <span id="year"></span> SP PUBLIC. All rights reserved.</span><span>Made for curious minds <b>✦</b></span><a href="#home">Back to top ↑</a></div>
   </footer>
